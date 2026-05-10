@@ -98,7 +98,7 @@ function render_page_header($book_no, $serial_no, $dated, $place_of_supply, $rev
     <!-- Company Header -->
     <div class="header-section">
         <div class="logo-box">
-            <div style="width:120px;height:120px;background:#ddd;display:flex;align-items:center;justify-content:center;border:1px solid #ccc;font-weight:bold;font-size:24px;">Logo</div>
+            <img src="assets/img/arogya%20solar.jpeg" alt="Arogya Solar" style="max-width:120px;max-height:120px;object-fit:contain;display:block;">
         </div>
         <div class="company-details">
             <div class="copy-type">Original / Copy</div>

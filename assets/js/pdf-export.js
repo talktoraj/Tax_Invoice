@@ -22,7 +22,7 @@ document.addEventListener('DOMContentLoaded', () => {
             // A4 page dimensions in mm
             const PAGE_W_MM = 210;
             const PAGE_H_MM = 297;
-            const MARGIN_MM = 6; // 6 mm margin on all sides
+            const MARGIN_MM = 4; // margin on all sides (smaller = larger content)
 
             const { jsPDF } = window.jspdf;
             const pdf = new jsPDF({
@@ -66,7 +66,7 @@ document.addEventListener('DOMContentLoaded', () => {
                     destW = destH * ratio;
                 }
 
-                const xOffset = MARGIN_MM + (printW - destW) / 2;
+                const xOffset = MARGIN_MM + (printW - destW) / 2 + 1;
                 const yOffset = MARGIN_MM;
 
                 if (pagesAdded > 0) {
