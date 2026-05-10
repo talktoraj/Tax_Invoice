@@ -1,0 +1,363 @@
+:root {
+    --border: 1px solid #000;
+}
+
+body {
+    background: #e0e0e0;
+    margin: 0;
+    padding: 20px;
+    font-family: 'Inter', sans-serif;
+    font-size: 11px;
+    color: #000;
+}
+
+.actions {
+    max-width: 800px;
+    margin: 0 auto 20px auto;
+    text-align: right;
+}
+
+.btn {
+    padding: 8px 16px;
+    background: #fff;
+    border: 1px solid #ccc;
+    text-decoration: none;
+    color: #333;
+    cursor: pointer;
+    border-radius: 4px;
+    font-size: 14px;
+    margin-left: 10px;
+}
+
+.btn-primary {
+    background: #0056b3;
+    color: #fff;
+    border-color: #004494;
+}
+
+.invoice-wrapper {
+    max-width: 860px; /* Matches windowWidth in PDF export */
+    margin: 0 auto;
+}
+
+.invoice-container {
+    width: 100%;
+    border: var(--border);
+    box-sizing: border-box;
+    background: #fff;
+    box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    margin-bottom: 30px;
+}
+
+/* Typography utilities */
+.text-center { text-align: center; }
+.text-right { text-align: right; }
+.text-left { text-align: left; }
+
+/* Header */
+.header-section {
+    display: flex;
+    border-bottom: var(--border);
+}
+
+.logo-box {
+    width: 150px;
+    border-right: var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 10px;
+}
+
+.company-details {
+    flex: 1;
+    text-align: center;
+    position: relative;
+    padding: 10px;
+}
+
+.copy-type {
+    position: absolute;
+    top: 5px;
+    right: 10px;
+    font-size: 10px;
+    font-style: italic;
+}
+
+.tax-heading {
+    font-size: 11px;
+    font-weight: 600;
+    margin-bottom: 5px;
+}
+
+.invoice-title {
+    font-size: 16px;
+    text-decoration: underline;
+    margin: 0 0 5px 0;
+    font-weight: 700;
+}
+
+.company-name {
+    font-size: 20px;
+    margin: 0 0 5px 0;
+    font-weight: 800;
+}
+
+.company-address {
+    margin: 0 0 5px 0;
+    font-size: 11px;
+}
+
+.company-gstin {
+    margin: 0 0 5px 0;
+    font-size: 12px;
+}
+
+.company-contact {
+    margin: 0;
+    font-size: 11px;
+    font-weight: 600;
+    font-style: italic;
+}
+
+/* Metadata Grid */
+.metadata-grid {
+    display: flex;
+    border-bottom: var(--border);
+}
+
+.meta-col {
+    flex: 1;
+    padding: 5px;
+}
+
+.border-left {
+    border-left: var(--border);
+}
+
+.meta-row {
+    display: flex;
+}
+
+.meta-row span:first-child {
+    width: 120px;
+}
+
+/* Party Grid */
+.party-grid {
+    display: flex;
+    border-bottom: var(--border);
+}
+
+.party-col {
+    flex: 1;
+    padding: 5px;
+    position: relative;
+    min-height: 120px;
+}
+
+.party-col h3 {
+    margin: 0 0 5px 0;
+    font-size: 11px;
+    text-transform: uppercase;
+}
+
+.party-name {
+    margin: 0;
+    font-weight: normal;
+    text-transform: uppercase;
+}
+
+.party-address {
+    margin: 0;
+    text-transform: uppercase;
+}
+
+.party-bottom {
+    position: absolute;
+    bottom: 5px;
+    left: 5px;
+    right: 5px;
+}
+
+.party-row {
+    display: flex;
+}
+
+.party-row span:first-child {
+    width: 100px;
+}
+
+/* Items Table */
+.invoice-items {
+    width: 100%;
+    border-collapse: collapse;
+    table-layout: fixed;
+}
+
+/* Column widths as % of table — must sum to 100 */
+.invoice-items th:nth-child(1),  .invoice-items td:nth-child(1)  { width: 4%;  }  /* S.N. */
+.invoice-items th:nth-child(2),  .invoice-items td:nth-child(2)  { width: 16%; }  /* Description */
+.invoice-items th:nth-child(3),  .invoice-items td:nth-child(3)  { width: 9%;  }  /* HSN/SAC */
+.invoice-items th:nth-child(4),  .invoice-items td:nth-child(4)  { width: 6%;  }  /* Qty */
+.invoice-items th:nth-child(5),  .invoice-items td:nth-child(5)  { width: 6%;  }  /* Unit */
+.invoice-items th:nth-child(6),  .invoice-items td:nth-child(6)  { width: 10%; }  /* List Price */
+.invoice-items th:nth-child(7),  .invoice-items td:nth-child(7)  { width: 7%;  }  /* Discount */
+.invoice-items th:nth-child(8),  .invoice-items td:nth-child(8)  { width: 7%;  }  /* CGST Rate */
+.invoice-items th:nth-child(9),  .invoice-items td:nth-child(9)  { width: 9%;  }  /* CGST Amt */
+.invoice-items th:nth-child(10), .invoice-items td:nth-child(10) { width: 7%;  }  /* SGST Rate */
+.invoice-items th:nth-child(11), .invoice-items td:nth-child(11) { width: 9%;  }  /* SGST Amt */
+.invoice-items th:nth-child(12), .invoice-items td:nth-child(12) { width: 10%; }  /* Amount */
+
+.invoice-items th, .invoice-items td {
+    border-right: var(--border);
+    padding: 4px 3px;
+    vertical-align: top;
+    overflow: hidden;
+    word-break: break-word;
+}
+
+.invoice-items th:last-child, .invoice-items td:last-child {
+    border-right: none;
+}
+
+.invoice-items th {
+    border-bottom: var(--border);
+    font-size: 10px;
+}
+
+.filler-row td {
+    height: 20px; /* small spacer, no overflow into next PDF page */
+}
+
+.invoice-items tfoot td {
+    border-top: var(--border);
+    border-bottom: var(--border);
+    padding: 6px 4px;
+}
+
+/* Tax Summary Table */
+.tax-summary-box {
+    border-bottom: var(--border);
+}
+
+.tax-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.tax-table th, .tax-table td {
+    border-right: var(--border);
+    padding: 4px;
+    font-size: 10px;
+}
+
+.tax-table th:last-child, .tax-table td:last-child {
+    border-right: none;
+}
+
+.tax-table th {
+    border-bottom: var(--border);
+    text-align: left;
+}
+
+.tax-table th.text-right, .tax-table td.text-right {
+    text-align: right;
+}
+
+.tax-total-row td {
+    border-top: var(--border);
+}
+
+/* Footer Details */
+.bank-details {
+    padding: 5px;
+    border-bottom: var(--border);
+}
+
+.border-top-none {
+    border-top: none;
+}
+
+.footer-grid {
+    display: flex;
+    min-height: 120px;
+}
+
+.terms-box {
+    flex: 2;
+    padding: 5px;
+    border-right: var(--border);
+}
+
+.qr-box {
+    flex: 1;
+    padding: 5px;
+    border-right: var(--border);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.qr-title {
+    font-weight: bold;
+    margin-bottom: 10px;
+    font-size: 10px;
+}
+
+.signature-box {
+    flex: 2;
+    padding: 5px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.receiver-sig {
+    font-size: 10px;
+}
+
+.auth-sig {
+    text-align: right;
+    font-size: 11px;
+}
+
+/* Print optimizations */
+.page-break {
+    display: block;
+    break-before: page;
+    page-break-before: always;
+    break-inside: avoid;
+    margin-top: 30px;
+}
+
+@media print {
+    body {
+        background: none;
+        padding: 0;
+    }
+    .invoice-wrapper {
+        padding-left: 2px;
+        padding-right: 12px;
+        box-sizing: border-box;
+    }
+    .no-print {
+        display: none;
+    }
+    .invoice-container {
+        box-shadow: none;
+        margin-bottom: 0;
+        break-after: page;
+        page-break-after: always;
+    }
+
+    .invoice-container:last-child {
+        break-after: auto;
+        page-break-after: auto;
+    }
+    .page-break {
+        break-before: page;
+        page-break-before: always;
+        margin-top: 0;
+    }
+}
